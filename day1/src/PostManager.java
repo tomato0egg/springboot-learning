@@ -5,12 +5,12 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class PostManager {
-
+    private static ArrayList<BlogPost> blogPosts = new ArrayList<>();
     public static void addPost(BlogPost blogPost) {
-        Post.blogPosts.add(blogPost);
+        blogPosts.add(blogPost);
     }
     public static BlogPost getPostById(int id){
-        for (BlogPost blogPost : Post.blogPosts) {
+        for (BlogPost blogPost : blogPosts) {
             if (blogPost.getId() == id) {
                 return blogPost;
             }
@@ -18,9 +18,9 @@ public class PostManager {
         return  null;
     }
     public static List<BlogPost> listByCategory(String category){
-        return (List<BlogPost>) Post.blogPosts.stream().filter(n -> n.getCategory().equals(category)).collect(Collectors.toList());
+        return (List<BlogPost>) blogPosts.stream().filter(n -> n.getCategory().equals(category)).collect(Collectors.toList());
     }
     public static List<BlogPost> searchByTitle(String number){
-        return (List<BlogPost>) Post.blogPosts.stream().filter(n -> n.getTitle().contains(number)).collect(Collectors.toList());
+        return (List<BlogPost>) blogPosts.stream().filter(n -> n.getTitle().contains(number)).collect(Collectors.toList());
     }
 }
