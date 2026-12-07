@@ -15,20 +15,20 @@ public class Main {
         PostManager.addPost(new BlogPost(5, "MySQL 分页查询", "数据库", "用 LIMIT 做分页", 64));
 
         HashMap<String,BlogPost> blogPostMap = new HashMap<>();
-        for (BlogPost blogPost : Post.blogPosts) {
+        for (BlogPost blogPost : PostManager.getBlogPosts()) {
             blogPostMap.put(blogPost.getTitle(), blogPost);
         }
 
-        for(BlogPost blogPost: Post.blogPosts){
+        for(BlogPost blogPost: PostManager.getBlogPosts()){
             if(blogPost.getCategory().equals("前端")){
                 System.out.println(blogPost);
             }
         }
 
-        System.out.println(Post.blogPosts.stream().filter(n -> n.getCategory().equals("前端")).collect(Collectors.toList()));
+        System.out.println(PostManager.getBlogPosts().stream().filter(n -> n.getCategory().equals("前端")).collect(Collectors.toList()));
         System.out.println("-------------------------------------");
 
-        Post.blogPosts.forEach(System.out::println);
+        PostManager.getBlogPosts().forEach(System.out::println);
         System.out.println("-------------------------------------");
 
         PostManager.listByCategory("前端").forEach(System.out::println);

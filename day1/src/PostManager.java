@@ -6,6 +6,9 @@ import java.util.stream.Collectors;
 
 public class PostManager {
     private static ArrayList<BlogPost> blogPosts = new ArrayList<>();
+    public static ArrayList<BlogPost> getBlogPosts() {
+        return blogPosts;
+    }
     public static void addPost(BlogPost blogPost) {
         blogPosts.add(blogPost);
     }
