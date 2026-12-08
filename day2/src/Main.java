@@ -38,16 +38,17 @@ public class Main {
         System.out.println(totalLikes);
 
         try {
-            System.out.println(getPost(posts, 2L));
-            System.out.println(getPost(posts, 99L));
+            System.out.println(getPostById(posts, 2L));
+            System.out.println(getPostById(posts, 99L));
         }catch (Exception e){
+            System.out.println("查不到文章：");
             e.printStackTrace();
         }finally {
             System.out.println("查询结束");
         }
 
     }
-    public static Post getPost(List<Post> post,Long id) {
+    public static Post getPostById(List<Post> post,Long id) {
         for (Post p : post) {
             if (p.getId().equals(id)) {
                 return p;
