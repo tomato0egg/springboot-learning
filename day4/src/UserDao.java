@@ -21,7 +21,7 @@ public class UserDao {
             }
 
         }catch (SQLException e){
-            e.printStackTrace();
+            throw  new RuntimeException(e);
         }
         return userList;
     }
@@ -37,7 +37,7 @@ public class UserDao {
                 return new User(rs.getLong("id"), rs.getString("username"),rs.getString("password"),rs.getString("role"));
             }
         }catch (SQLException e){
-            e.printStackTrace();
+            throw  new RuntimeException(e);
         }
         throw new  UserNotFoundException(id);
     }
