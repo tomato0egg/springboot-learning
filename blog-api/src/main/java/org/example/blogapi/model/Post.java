@@ -4,14 +4,14 @@ public class Post {
     private Long id;
     private String title;
     private String author;
-    private int views;
-    private int likes;
+    private Integer views;
+    private Integer likes;
     private String category;
 
     public Post() {
     }
 
-    public Post(Long id, String title, String author, int views, int likes, String category) {
+    public Post(Long id, String title, String author, Integer views, Integer likes, String category) {
         this.id = id;
         this.title = title;
         this.author = author;
@@ -44,19 +44,19 @@ public class Post {
         this.author = author;
     }
 
-    public int getViews() {
+    public Integer getViews() {
         return views;
     }
 
-    public void setViews(int views) {
+    public void setViews(Integer views) {
         this.views = views;
     }
 
-    public int getLikes() {
+    public Integer getLikes() {
         return likes;
     }
 
-    public void setLikes(int likes) {
+    public void setLikes(Integer likes) {
         this.likes = likes;
     }
 

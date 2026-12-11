@@ -25,11 +25,11 @@ public class PostController {
     }
     @PostMapping("/posts")
     public ResponseEntity<?> createPost(@RequestBody Post post) {
-        if(post.getTitle()==null||post.getTitle().trim().equals("")){
+        if(post.getTitle()==null||post.getTitle().isBlank()){//post.getTitle().trim().equals("")
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"error","标题为空"));
             //return ResponseEntity.badRequest().build();
         }
-        Post post1 = new Post((long) posts.size()+1L,post.getTitle(),post.getAuthor(),0,0,post.getCategory());
+        Post post1 = new Post((long) posts.size()+1,post.getTitle(),post.getAuthor(),0,0,post.getCategory());
         posts.add(post1);
         return ResponseEntity.status(HttpStatus.CREATED).body(post1);
     }
