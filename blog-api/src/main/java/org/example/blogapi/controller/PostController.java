@@ -2,11 +2,13 @@ package org.example.blogapi.controller;
 
 
 import org.example.blogapi.model.Post;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 public class PostController {
@@ -20,5 +22,15 @@ public class PostController {
     @GetMapping("/posts")
     public List<Post> getPosts() {
         return posts;
+    }
+    @PostMapping("/posts")
+    public ResponseEntity<?> createPost(@RequestBody Post post) {
+        if(post.getTitle()==null||post.getTitle().trim().equals("")){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"error","标题为空"));
+            //return ResponseEntity.badRequest().build();
+        }
+        Post post1 = new Post((long) posts.size()+1L,post.getTitle(),post.getAuthor(),0,0,post.getCategory());
+        posts.add(post1);
+        return ResponseEntity.status(HttpStatus.CREATED).body(post1);
     }
 }
