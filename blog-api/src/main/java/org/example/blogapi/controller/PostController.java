@@ -47,8 +47,6 @@ public class PostController {
         old.setTitle(post.getTitle());
         old.setAuthor(post.getAuthor());
         old.setCategory(post.getCategory());
-        old.setViews(post.getViews());
-        old.setLikes(post.getLikes());
         //更新到数据库
         postMapper.updateById(old);//返回int
         return ResponseEntity.status(HttpStatus.OK).body(old);
