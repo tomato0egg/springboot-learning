@@ -40,7 +40,7 @@ public class PostController {
         if(old==null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
         }
-        if(old.getTitle()==null||old.getTitle().isBlank()){
+        if(post.getTitle()==null||post.getTitle().isBlank()){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"msg","标题为空"));
         }
 
