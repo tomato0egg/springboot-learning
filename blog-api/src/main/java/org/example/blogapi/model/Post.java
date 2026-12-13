@@ -1,7 +1,12 @@
 package org.example.blogapi.model;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+
+@TableName("posts")
 public class Post {
-    private Long id;
+    @TableId(type = IdType.AUTO) private Long id;
     private String title;
     private String author;
     private Integer views;
