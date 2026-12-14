@@ -2,6 +2,11 @@ package org.example.blogapi.controller;
 
 
 
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.example.blogapi.mapper.PostMapper;
 import org.example.blogapi.model.Post;
 import org.springframework.http.HttpStatus;
@@ -21,8 +26,12 @@ public class PostController {
     }
 
     @GetMapping("/posts")
-    public List<Post> getPosts() {
-        return postMapper.selectList(null);
+    public List<Post> getPosts(@RequestParam(required = false) String category,@RequestParam(required = false) String keyword) {
+        Wrapper<Post> wrapper= new LambdaQueryWrapper<Post>()
+                .eq(category!=null,Post::getCategory, category)
+                .like(keyword!=null,Post::getTitle,keyword)
+                .orderByDesc(Post::getId);
+        return postMapper.selectList(wrapper);
     }
     @PostMapping("/posts")
     public ResponseEntity<?> createPost(@RequestBody Post post) {
@@ -60,5 +69,13 @@ public class PostController {
         }
         postMapper.deleteById(id);//返回int
         return ResponseEntity.status(HttpStatus.OK).body(Map.of("status",200,"msg","删除成功:id"+id));
+    }
+
+    @GetMapping("/posts/page")
+    public IPage<Post> getPostByPage(@RequestParam(defaultValue = "1")long page,@RequestParam(defaultValue = "2")long size){
+        IPage<Post> ipage = new Page<>(page,size);
+        Wrapper<Post> wrapper = new LambdaQueryWrapper<Post>()
+                .orderByDesc(Post::getId);
+        return postMapper.selectPage(ipage,wrapper);
     }
 }
