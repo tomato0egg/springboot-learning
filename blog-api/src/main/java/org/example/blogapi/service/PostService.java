@@ -23,7 +23,7 @@ public class PostService {
     }
     public List<Post> listPosts(String category,String keyword){
         Wrapper<Post> wrapper = new LambdaQueryWrapper<Post>()
-                .eq(category != null,Post::getCategory,category)
+                .eq(category != null&&category.isBlank(),Post::getCategory,category)
                 .like(keyword!=null,Post::getTitle,keyword)
                 .orderByDesc(Post::getId);
 
