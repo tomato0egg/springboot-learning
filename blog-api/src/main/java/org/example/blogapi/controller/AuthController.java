@@ -1,0 +1,30 @@
+package org.example.blogapi.controller;
+
+import org.example.blogapi.model.User;
+import org.example.blogapi.service.UserService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
+
+@RestController
+public class AuthController {
+    private UserService userService;
+
+    public AuthController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @PostMapping("auth/register")
+    public ResponseEntity<?> registerUser(@RequestBody User user){
+        try {
+            userService.register(user);
+            return ResponseEntity.status(HttpStatus.OK).body(Map.of("id",user.getId(),"username",user.getUsername(),"nickname",user.getNikeNmae()));
+        }catch (IllegalArgumentException e){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"msg",e.getMessage()));
+        }
+    }
+}
