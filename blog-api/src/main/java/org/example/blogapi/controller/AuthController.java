@@ -22,7 +22,7 @@ public class AuthController {
     public ResponseEntity<?> registerUser(@RequestBody User user){
         try {
             userService.register(user);
-            return ResponseEntity.status(HttpStatus.OK).body(Map.of("id",user.getId(),"username",user.getUsername(),"nickname",user.getNikeNmae()));
+            return ResponseEntity.status(HttpStatus.OK).body(Map.of("id",user.getId(),"username",user.getUsername(),"nickname",user.getNickNmae()));
         }catch (IllegalArgumentException e){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"msg",e.getMessage()));
         }
