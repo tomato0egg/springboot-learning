@@ -30,23 +30,25 @@ public class PostController {
     }
     @PostMapping("/posts")
     public ResponseEntity<?> createPost(@RequestBody Post post) {
-        if(post.getTitle()==null||post.getTitle().isBlank()){//post.getTitle().trim().equals("")
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"msg","标题为空"));
-            //return ResponseEntity.badRequest().build();
+        try {
+            return ResponseEntity.status(HttpStatus.CREATED).body(postService.createPost(post));
+        }catch (IllegalArgumentException e){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"msg",e.getMessage()));
         }
-        return ResponseEntity.status(HttpStatus.CREATED).body(postService.createPost(post));
     }
     @PutMapping("/posts/{id}")
     public ResponseEntity<?> updatePost(@PathVariable Long id,@RequestBody Post post){
-        Post result = postService.updatePost(id,post);
-        if(result==null){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
-        }else {
-            if(post.getTitle()==null||post.getTitle().isBlank()){
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"msg","标题为空"));
+        try{
+            Post result = postService.updatePost(id,post);
+            if(result==null){
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
+            }else {
+                return ResponseEntity.status(HttpStatus.OK).body(result);
             }
-            return ResponseEntity.status(HttpStatus.OK).body(result);
+        }catch (IllegalArgumentException e){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status", 400, "msg", e.getMessage()));
         }
+
     }
     @DeleteMapping("/posts/{id}")
     public ResponseEntity<?> deletePost(@PathVariable Long id){

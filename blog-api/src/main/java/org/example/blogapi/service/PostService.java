@@ -8,10 +8,13 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import net.sf.jsqlparser.statement.select.Select;
 import org.example.blogapi.mapper.PostMapper;
 import org.example.blogapi.model.Post;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class PostService {
@@ -36,13 +39,20 @@ public class PostService {
         return postMapper.selectPage(ipage,wrapper);
     }
     public Post createPost(Post post){
+        if(post.getTitle()==null||post.getTitle().isBlank()){//post.getTitle().trim().equals("")
+            throw new IllegalArgumentException("标题不能为空");
+        }
         post.setLikes(0);
         post.setViews(0);
         postMapper.insert(post);
         return post;
     }
     public Post updatePost(Long id,Post post){
+        if(post.getTitle()==null||post.getTitle().isBlank()){//post.getTitle().trim().equals("")
+            throw new IllegalArgumentException("标题不能为空");
+        }
         post.setId(id);
+
         if(postMapper.selectById(id)==null){
             return null;
         }
