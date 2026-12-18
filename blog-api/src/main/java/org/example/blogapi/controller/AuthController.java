@@ -27,4 +27,14 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"msg",e.getMessage()));
         }
     }
+    @PostMapping("auth/login")
+    public ResponseEntity<?> login(@RequestBody User user){
+        try {
+            User usr = userService.login(user.getUsername(),user.getPassword());
+            return ResponseEntity.status(HttpStatus.OK).body(Map.of("status",200,"id",usr.getId(),"username",usr.getUsername(),"nickname",usr.getNickname(),"role",usr.getRole()));
+        }catch (IllegalArgumentException e){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("status",400,"msg",e.getMessage()));
+
+        }
+    }
 }
