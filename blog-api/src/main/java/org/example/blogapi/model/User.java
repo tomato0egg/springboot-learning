@@ -59,11 +59,11 @@ public class User {
         this.role = role;
     }
 
-    public String getNickNmae() {
+    public String getNickname() {
         return nickname;
     }
 
-    public void setNickNmae(String nickname) {
+    public void setNickname(String nickname) {
         this.nickname = nickname;
     }
 

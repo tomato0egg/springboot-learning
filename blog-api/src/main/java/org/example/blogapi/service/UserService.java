@@ -24,8 +24,8 @@ public class UserService {
         if(userMapper.selectOne(wrapper)!=null){
                throw new IllegalArgumentException("用户名已存在");
         }
-        if(user.getNickNmae()==null){
-            user.setNickNmae(user.getUsername());
+        if(user.getNickname()==null){
+            user.setNickname(user.getUsername());
         }
         user.setPassword(new BCryptPasswordEncoder().encode(user.getPassword()));
         userMapper.insert(user);
