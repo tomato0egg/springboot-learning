@@ -23,11 +23,21 @@ public class AuthController {
 
     @PostMapping("auth/register")
     public ResponseEntity<?> registerUser(@RequestBody User user){
+        User usr = null;
         try {
-            userService.register(user);
-            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id",user.getId(),"username",user.getUsername(),"nickname",user.getNickname()));
+            usr= userService.register(user);
+            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+                    "id",usr.getId(),
+                    "username",usr.getUsername(),
+                    "nickname",usr.getNickname(),
+                    "role",usr.getRole(),
+                    "token",jwtUtil.generateToken(user.getUsername(),usr.getRole())
+            ));
         }catch (IllegalArgumentException e){
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("status",401,"msg",e.getMessage()));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
+                    "status",401,
+                    "msg",e.getMessage()
+            ));
         }
     }
     @PostMapping("auth/login")

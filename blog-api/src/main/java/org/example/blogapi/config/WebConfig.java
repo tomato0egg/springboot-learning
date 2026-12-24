@@ -15,6 +15,6 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(authIntercepter).addPathPatterns("/posts/**").excludePathPatterns("/auth/**");
+        registry.addInterceptor(authIntercepter).addPathPatterns("/posts/**","/me").excludePathPatterns("/auth/**");
     }
 }

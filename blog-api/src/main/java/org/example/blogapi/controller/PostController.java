@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import jakarta.servlet.http.HttpServletRequest;
 import org.example.blogapi.mapper.PostMapper;
 import org.example.blogapi.model.Post;
 import org.example.blogapi.service.PostService;
@@ -29,7 +30,8 @@ public class PostController {
         return postService.listPosts(category,keyword);
     }
     @PostMapping("/posts")
-    public ResponseEntity<?> createPost(@RequestBody Post post) {
+    public ResponseEntity<?> createPost(@RequestBody Post post, HttpServletRequest request) {
+        post.setAuthor(request.getAttribute("username").toString());
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(postService.createPost(post));
         }catch (IllegalArgumentException e){
@@ -37,13 +39,19 @@ public class PostController {
         }
     }
     @PutMapping("/posts/{id}")
-    public ResponseEntity<?> updatePost(@PathVariable Long id,@RequestBody Post post){
+    public ResponseEntity<?> updatePost(@PathVariable Long id,@RequestBody Post post,HttpServletRequest request) {
+
         try{
             Post result = postService.updatePost(id,post);
             if(result==null){
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
             }else {
-                return ResponseEntity.status(HttpStatus.OK).body(result);
+                if(request.getAttribute("username").toString().equals(result.getAuthor())){
+                    return ResponseEntity.status(HttpStatus.OK).body(result);
+                }else {
+                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止修改"));
+                }
+
             }
         }catch (IllegalArgumentException e){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status", 400, "msg", e.getMessage()));
@@ -51,12 +59,16 @@ public class PostController {
 
     }
     @DeleteMapping("/posts/{id}")
-    public ResponseEntity<?> deletePost(@PathVariable Long id){
-        if(!postService.deletePost(id)){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id，无法删除"));
+    public ResponseEntity<?> deletePost(@PathVariable Long id,HttpServletRequest request) {
+        if(request.getAttribute("username").toString().equals(postService.getPostById(id).getAuthor())){
+            if(!postService.deletePost(id)){
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id，无法删除"));
+            }
+            return ResponseEntity.status(HttpStatus.OK).body(Map.of("status",200,"msg","删除成功:id"+id));
+        }else {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止删除"));
         }
 
-        return ResponseEntity.status(HttpStatus.OK).body(Map.of("status",200,"msg","删除成功:id"+id));
     }
 
     @GetMapping("/posts/page")

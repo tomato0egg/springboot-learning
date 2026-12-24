@@ -65,4 +65,7 @@ public class PostService {
     public boolean deletePost(Long id){
         return postMapper.deleteById(id)>0;
     }
+    public Post  getPostById(Long id){
+        return postMapper.selectById(id);
+    }
 }
