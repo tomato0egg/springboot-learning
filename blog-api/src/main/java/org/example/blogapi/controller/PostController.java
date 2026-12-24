@@ -42,16 +42,16 @@ public class PostController {
     public ResponseEntity<?> updatePost(@PathVariable Long id,@RequestBody Post post,HttpServletRequest request) {
 
         try{
-            Post result = postService.updatePost(id,post);
-            if(result==null){
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
-            }else {
-                if(request.getAttribute("username").toString().equals(result.getAuthor())){
-                    return ResponseEntity.status(HttpStatus.OK).body(result);
-                }else {
-                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止修改"));
-                }
+            if(request.getAttribute("username").toString().equals(postService.getPostById(id).getAuthor())){
 
+                Post result = postService.updatePost(id,post);
+                if(result==null){
+                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
+                }else {
+                    return ResponseEntity.status(HttpStatus.OK).body(result);
+                }
+            }else {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止修改"));
             }
         }catch (IllegalArgumentException e){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status", 400, "msg", e.getMessage()));
