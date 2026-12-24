@@ -50,6 +50,8 @@ public class PostController {
                 Post newPost = postService.updatePost(id,post);
                 if(newPost!=null){
                     return ResponseEntity.status(HttpStatus.OK).body(newPost);
+                }else {
+                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","修改失败"));
                 }
             }else {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
@@ -68,6 +70,8 @@ public class PostController {
             }
             if(postService.deletePost(id)){
                 return ResponseEntity.status(HttpStatus.OK).body(Map.of("status",200,"msg","删除成功:id"+id));
+            }else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","删除失败"));
             }
         }else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id，无法删除"));
