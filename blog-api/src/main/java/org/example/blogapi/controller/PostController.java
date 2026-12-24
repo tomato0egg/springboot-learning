@@ -44,7 +44,7 @@ public class PostController {
         try{
             Post oldPost = postService.getPostById(id);
             if(oldPost!=null){
-                if(request.getAttribute("username").toString().equals(oldPost.getAuthor())){
+                if(!request.getAttribute("username").toString().equals(oldPost.getAuthor())){
                     return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止修改"));
                 }
                 Post newPost = postService.updatePost(id,post);
@@ -66,8 +66,9 @@ public class PostController {
             if(!request.getAttribute("username").toString().equals(oldPost.getAuthor())){
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止删除"));
             }
-
-            return ResponseEntity.status(HttpStatus.OK).body(Map.of("status",200,"msg","删除成功:id"+id));
+            if(postService.deletePost(id)){
+                return ResponseEntity.status(HttpStatus.OK).body(Map.of("status",200,"msg","删除成功:id"+id));
+            }
         }else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id，无法删除"));
         }
