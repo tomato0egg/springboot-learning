@@ -43,16 +43,16 @@ public class PostController {
 
         try{
             Post oldPost = postService.getPostById(id);
-            if(oldPost!=null&&request.getAttribute("username").toString().equals(oldPost.getAuthor())){
-
-                Post result = postService.updatePost(id,post);
-                if(result==null){
-                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
-                }else {
-                    return ResponseEntity.status(HttpStatus.OK).body(result);
+            if(oldPost!=null){
+                if(request.getAttribute("username").toString().equals(oldPost.getAuthor())){
+                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止修改"));
+                }
+                Post newPost = postService.updatePost(id,post);
+                if(newPost!=null){
+                    return ResponseEntity.status(HttpStatus.OK).body(newPost);
                 }
             }else {
-                return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止修改"));
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
             }
         }catch (IllegalArgumentException e){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status", 400, "msg", e.getMessage()));
@@ -62,13 +62,14 @@ public class PostController {
     @DeleteMapping("/posts/{id}")
     public ResponseEntity<?> deletePost(@PathVariable Long id,HttpServletRequest request) {
         Post oldPost = postService.getPostById(id);
-        if(oldPost!=null&&request.getAttribute("username").toString().equals(oldPost.getAuthor())){
-            if(!postService.deletePost(id)){
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id，无法删除"));
+        if(oldPost!=null){
+            if(!request.getAttribute("username").toString().equals(oldPost.getAuthor())){
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止删除"));
             }
+
             return ResponseEntity.status(HttpStatus.OK).body(Map.of("status",200,"msg","删除成功:id"+id));
         }else {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止删除"));
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id，无法删除"));
         }
 
     }
