@@ -37,16 +37,13 @@ public class UserService {
     public User login(String username,String password){
         Wrapper<User> wrapper = new LambdaQueryWrapper<User>()
                 .eq(User::getUsername,username);
-        User user = userMapper.selectOne(wrapper);
-        String username_mysql = user.getUsername();
-        String password_mysql = user.getPassword();
         if(username==null||password==null||username.isBlank()||password.isBlank()){
             throw new IllegalArgumentException("用户名和密码不能为空");
         }
-        if (userMapper.selectOne(wrapper)==null||!new BCryptPasswordEncoder().matches(password,password_mysql)){
+        User user = userMapper.selectOne(wrapper);
+        if (user==null||!new BCryptPasswordEncoder().matches(password,user.getPassword())){
             throw new IllegalArgumentException("用户名或者密码错误");
         }
-
         return user;
     }
 
