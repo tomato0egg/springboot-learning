@@ -42,7 +42,8 @@ public class PostController {
     public ResponseEntity<?> updatePost(@PathVariable Long id,@RequestBody Post post,HttpServletRequest request) {
 
         try{
-            if(request.getAttribute("username").toString().equals(postService.getPostById(id).getAuthor())){
+            Post oldPost = postService.getPostById(id);
+            if(oldPost!=null&&request.getAttribute("username").toString().equals(oldPost.getAuthor())){
 
                 Post result = postService.updatePost(id,post);
                 if(result==null){
@@ -60,7 +61,8 @@ public class PostController {
     }
     @DeleteMapping("/posts/{id}")
     public ResponseEntity<?> deletePost(@PathVariable Long id,HttpServletRequest request) {
-        if(request.getAttribute("username").toString().equals(postService.getPostById(id).getAuthor())){
+        Post oldPost = postService.getPostById(id);
+        if(oldPost!=null&&request.getAttribute("username").toString().equals(oldPost.getAuthor())){
             if(!postService.deletePost(id)){
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id，无法删除"));
             }
