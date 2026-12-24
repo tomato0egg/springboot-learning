@@ -12,9 +12,11 @@ import java.util.Date;
 
 @Component
 public class JwtUtil {
-    @Value("${jwt.secret}") String secret;
-    private final SecretKey secretKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+    private final SecretKey secretKey ;
     private static final long EXPIRE_MS = 2*60*60*1000;
+    public JwtUtil(@Value("${jwt.secret}") String secret){
+        this.secretKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+    }
     public String generateToken(String username,String role){
         String token = Jwts.builder()
                 .subject(username)
