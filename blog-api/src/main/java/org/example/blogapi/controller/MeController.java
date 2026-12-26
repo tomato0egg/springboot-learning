@@ -27,7 +27,7 @@ public class MeController {
                 "role",user.getRole()
             )));
         }else {
-            return ResponseEntity.status(400).body(Result.fail(400,"该用户不存在"));
+            return ResponseEntity.status(400).body(Result.fail(404,"该用户不存在"));
         }
     }
 }
