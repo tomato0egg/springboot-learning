@@ -1,13 +1,9 @@
 package org.example.blogapi.controller;
 
-
-
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import jakarta.servlet.http.HttpServletRequest;
-import org.example.blogapi.mapper.PostMapper;
+import org.example.blogapi.common.GlobalExceptionHandler;
+import org.example.blogapi.common.Result;
 import org.example.blogapi.model.Post;
 import org.example.blogapi.service.PostService;
 import org.springframework.http.HttpStatus;
@@ -33,9 +29,9 @@ public class PostController {
     public ResponseEntity<?> createPost(@RequestBody Post post, HttpServletRequest request) {
         post.setAuthor(request.getAttribute("username").toString());
         try {
-            return ResponseEntity.status(HttpStatus.CREATED).body(postService.createPost(post));
+            return ResponseEntity.status(HttpStatus.CREATED).body(Result.ok(201,"成功",postService.createPost(post)));
         }catch (IllegalArgumentException e){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status",400,"msg",e.getMessage()));
+            return GlobalExceptionHandler.handleIllegalArgument(e);
         }
     }
     @PutMapping("/posts/{id}")
@@ -45,19 +41,19 @@ public class PostController {
             Post oldPost = postService.getPostById(id);
             if(oldPost!=null){
                 if(!request.getAttribute("username").toString().equals(oldPost.getAuthor())){
-                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止修改"));
+                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Result.fail(403,"非作者本人禁止修改"));
                 }
                 Post newPost = postService.updatePost(id,post);
                 if(newPost!=null){
-                    return ResponseEntity.status(HttpStatus.OK).body(newPost);
+                    return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"成功",newPost));
                 }else {
-                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","修改失败"));
+                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(404,"修改失败"));
                 }
             }else {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id,无法修改"));
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(404,"未找到对应id,无法修改"));
             }
         }catch (IllegalArgumentException e){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("status", 400, "msg", e.getMessage()));
+            return GlobalExceptionHandler.handleIllegalArgument(e);
         }
 
     }
@@ -66,15 +62,15 @@ public class PostController {
         Post oldPost = postService.getPostById(id);
         if(oldPost!=null){
             if(!request.getAttribute("username").toString().equals(oldPost.getAuthor())){
-                return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status",403,"msg","非作者本人禁止删除"));
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Result.fail(403,"非作者本人禁止删除"));
             }
             if(postService.deletePost(id)){
-                return ResponseEntity.status(HttpStatus.OK).body(Map.of("status",200,"msg","删除成功:id"+id));
+                return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"删除成功:id",id));
             }else {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","删除失败"));
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(404,"删除失败"));
             }
         }else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("status",404,"msg","未找到对应id，无法删除"));
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(404,"未找到对应id，无法删除"));
         }
 
     }

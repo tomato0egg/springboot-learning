@@ -1,6 +1,7 @@
 package org.example.blogapi.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.example.blogapi.common.Result;
 import org.example.blogapi.model.User;
 import org.example.blogapi.service.UserService;
 import org.springframework.http.ResponseEntity;
@@ -19,18 +20,14 @@ public class MeController {
     public ResponseEntity<?> getMe(HttpServletRequest request){
         User user= userService.getByUsername(request.getAttribute("username").toString());
         if (user!=null){
-            return ResponseEntity.status(200).body(Map.of(
-                "status",200,
+            return ResponseEntity.status(200).body(Result.ok(200,"成功",Map.of(
                 "id",user.getId(),
                 "username",user.getUsername(),
                 "nickname",user.getNickname(),
                 "role",user.getRole()
-            ));
+            )));
         }else {
-            return ResponseEntity.status(400).body(Map.of(
-                    "status",400,
-                    "msg","该用户不存在"
-            ));
+            return ResponseEntity.status(400).body(Result.fail(400,"该用户不存在"));
         }
     }
 }
