@@ -37,15 +37,19 @@ public class AuthController {
     }
     @PostMapping("auth/login")
     public ResponseEntity<?> login(@RequestBody User user){
+        try{
+            User usr = userService.login(user.getUsername(),user.getPassword());
+            return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"成功",Map.of(
+                    "id",usr.getId(),
+                    "username",usr.getUsername(),
+                    "nickname",usr.getNickname(),
+                    "role",usr.getRole(),
+                    "token",jwtUtil.generateToken(user.getUsername(),usr.getRole())
+            )));
+        }catch (IllegalArgumentException e){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(401,e.getMessage()));
+        }
 
-        User usr = userService.login(user.getUsername(),user.getPassword());
-        return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"成功",Map.of(
-                "id",usr.getId(),
-                "username",usr.getUsername(),
-                "nickname",usr.getNickname(),
-                "role",usr.getRole(),
-                "token",jwtUtil.generateToken(user.getUsername(),usr.getRole())
-        )));
 
     }
 }

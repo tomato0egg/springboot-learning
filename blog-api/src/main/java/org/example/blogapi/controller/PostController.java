@@ -68,7 +68,7 @@ public class PostController {
     }
 
     @GetMapping("/posts/page")
-    public IPage<Post> getPostByPage(@RequestParam(defaultValue = "1")long page,@RequestParam(defaultValue = "2")long size){
-        return postService.pagePosts(page,size);
+    public ResponseEntity<?> getPostByPage(@RequestParam(defaultValue = "1")long page,@RequestParam(defaultValue = "2")long size){
+        return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"分页成功",postService.pagePosts(page,size)));
     }
 }
