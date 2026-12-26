@@ -22,39 +22,31 @@ public class PostController {
         this.postService = postService;
     }
     @GetMapping("/posts")
-    public List<Post> getPosts(@RequestParam(required = false) String category,@RequestParam(required = false) String keyword) {
-        return postService.listPosts(category,keyword);
+    public ResponseEntity<?> getPosts(@RequestParam(required = false) String category,@RequestParam(required = false) String keyword) {
+        return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"获取成功",postService.listPosts(category,keyword)));
     }
     @PostMapping("/posts")
     public ResponseEntity<?> createPost(@RequestBody Post post, HttpServletRequest request) {
         post.setAuthor(request.getAttribute("username").toString());
-        try {
-            return ResponseEntity.status(HttpStatus.CREATED).body(Result.ok(201,"成功",postService.createPost(post)));
-        }catch (IllegalArgumentException e){
-            return GlobalExceptionHandler.handleIllegalArgument(e);
-        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(Result.ok(201,"成功",postService.createPost(post)));
     }
     @PutMapping("/posts/{id}")
     public ResponseEntity<?> updatePost(@PathVariable Long id,@RequestBody Post post,HttpServletRequest request) {
-
-        try{
-            Post oldPost = postService.getPostById(id);
-            if(oldPost!=null){
-                if(!request.getAttribute("username").toString().equals(oldPost.getAuthor())){
-                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Result.fail(403,"非作者本人禁止修改"));
-                }
-                Post newPost = postService.updatePost(id,post);
-                if(newPost!=null){
-                    return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"成功",newPost));
-                }else {
-                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(404,"修改失败"));
-                }
-            }else {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(404,"未找到对应id,无法修改"));
+        Post oldPost = postService.getPostById(id);
+        if(oldPost!=null){
+            if(!request.getAttribute("username").toString().equals(oldPost.getAuthor())){
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Result.fail(403,"非作者本人禁止修改"));
             }
-        }catch (IllegalArgumentException e){
-            return GlobalExceptionHandler.handleIllegalArgument(e);
+            Post newPost = postService.updatePost(id,post);
+            if(newPost!=null){
+                return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"成功",newPost));
+            }else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(404,"修改失败"));
+            }
+        }else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(404,"未找到对应id,无法修改"));
         }
+
 
     }
     @DeleteMapping("/posts/{id}")
