@@ -37,7 +37,7 @@ public class AuthIntercepter implements HandlerInterceptor {
         }else {
             response.setStatus(401);
             response.setContentType("application/json;charset=utf-8");
-            response.getWriter().write("{\"status\":401,\"msg\":\"未登录\"}");
+            response.getWriter().write(objectMapper.writeValueAsString(Result.fail(401,"未登录")));
             return false;
         }
     }

@@ -47,7 +47,7 @@ public class AuthController {
                     "token",jwtUtil.generateToken(user.getUsername(),usr.getRole())
             )));
         }catch (IllegalArgumentException e){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(401,e.getMessage()));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Result.fail(401,e.getMessage()));
         }
 
 

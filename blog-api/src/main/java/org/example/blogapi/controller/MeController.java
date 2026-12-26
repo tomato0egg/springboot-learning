@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.example.blogapi.common.Result;
 import org.example.blogapi.model.User;
 import org.example.blogapi.service.UserService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,7 +28,7 @@ public class MeController {
                 "role",user.getRole()
             )));
         }else {
-            return ResponseEntity.status(400).body(Result.fail(404,"该用户不存在"));
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Result.fail(404,"该用户不存在"));
         }
     }
 }
