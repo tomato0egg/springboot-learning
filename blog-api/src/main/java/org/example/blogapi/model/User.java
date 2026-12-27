@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 public class User {
     @TableId(type = IdType.AUTO) private Long id;
     @NotBlank(message = "用户名不能为空") private String username;
-    @Size(min = 6,message = "密码至少六位") private String password;
+    @NotBlank @Size(min = 6,message = "密码至少六位") private String password;
     private String role;
     private String nickname;
     private LocalDateTime createdAt;

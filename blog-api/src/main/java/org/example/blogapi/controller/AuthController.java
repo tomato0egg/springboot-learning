@@ -37,7 +37,7 @@ public class AuthController {
         )));
     }
     @PostMapping("auth/login")
-    public ResponseEntity<?> login(@Valid @RequestBody User user){
+    public ResponseEntity<?> login(@RequestBody User user){
         try{
             User usr = userService.login(user.getUsername(),user.getPassword());
             return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"成功",Map.of(

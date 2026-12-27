@@ -44,7 +44,7 @@ public class UserService {
         Wrapper<User> wrapper = new LambdaQueryWrapper<User>()
                 .eq(User::getUsername,username);
         User user = userMapper.selectOne(wrapper);
-        if (!new BCryptPasswordEncoder().matches(password,user.getPassword())){
+        if (user == null || !new BCryptPasswordEncoder().matches(password,user.getPassword())){
             throw new IllegalArgumentException("用户名或者密码错误");
         }
         return user;
