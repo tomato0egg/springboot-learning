@@ -39,18 +39,12 @@ public class PostService {
         return postMapper.selectPage(ipage,wrapper);
     }
     public Post createPost(Post post){
-        if(post.getTitle()==null||post.getTitle().isBlank()){//post.getTitle().trim().equals("")
-            throw new IllegalArgumentException("标题不能为空");
-        }
         post.setLikes(0);
         post.setViews(0);
         postMapper.insert(post);
         return post;
     }
     public Post updatePost(Long id,Post post){
-        if(post.getTitle()==null||post.getTitle().isBlank()){//post.getTitle().trim().equals("")
-            throw new IllegalArgumentException("标题不能为空");
-        }
         post.setId(id);
 
         if(postMapper.selectById(id)==null){

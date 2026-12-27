@@ -3,14 +3,16 @@ package org.example.blogapi.model;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
 @TableName("users")
 public class User {
     @TableId(type = IdType.AUTO) private Long id;
-    private String username;
-    private String password;
+    @NotBlank(message = "用户名不能为空") private String username;
+    @Size(min = 6,message = "密码至少六位") private String password;
     private String role;
     private String nickname;
     private LocalDateTime createdAt;

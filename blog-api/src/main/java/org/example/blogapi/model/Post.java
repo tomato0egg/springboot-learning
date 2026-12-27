@@ -3,11 +3,12 @@ package org.example.blogapi.model;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import jakarta.validation.constraints.NotBlank;
 
 @TableName("posts")
 public class Post {
     @TableId(type = IdType.AUTO) private Long id;
-    private String title;
+    @NotBlank(message = "标题不能为空") private String title;
     private String author;
     private Integer views;
     private Integer likes;

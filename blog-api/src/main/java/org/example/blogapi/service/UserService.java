@@ -25,9 +25,6 @@ public class UserService {
         return userMapper.selectOne(wrapper);
     }
     public User register(User user){
-        if(user.getUsername()==null||user.getUsername().isBlank()||user.getPassword()==null||user.getPassword().isBlank()){
-            throw new IllegalArgumentException("用户名和密码不能为空");
-        }
         Wrapper<User> wrapper = new LambdaQueryWrapper<User>()
                 .eq(User::getUsername,user.getUsername());
         if(userMapper.selectOne(wrapper)!=null){
@@ -46,11 +43,8 @@ public class UserService {
     public User login(String username,String password){
         Wrapper<User> wrapper = new LambdaQueryWrapper<User>()
                 .eq(User::getUsername,username);
-        if(username==null||password==null||username.isBlank()||password.isBlank()){
-            throw new IllegalArgumentException("用户名和密码不能为空");
-        }
         User user = userMapper.selectOne(wrapper);
-        if (user==null||!new BCryptPasswordEncoder().matches(password,user.getPassword())){
+        if (!new BCryptPasswordEncoder().matches(password,user.getPassword())){
             throw new IllegalArgumentException("用户名或者密码错误");
         }
         return user;

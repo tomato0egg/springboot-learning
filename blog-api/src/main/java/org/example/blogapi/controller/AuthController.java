@@ -1,5 +1,6 @@
 package org.example.blogapi.controller;
 
+import jakarta.validation.Valid;
 import org.example.blogapi.common.GlobalExceptionHandler;
 import org.example.blogapi.common.Result;
 import org.example.blogapi.model.User;
@@ -24,7 +25,7 @@ public class AuthController {
     }
 
     @PostMapping("auth/register")
-    public ResponseEntity<?> registerUser(@RequestBody User user){
+    public ResponseEntity<?> registerUser(@Valid @RequestBody User user){
         User usr = null;
         usr= userService.register(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(Result.ok(201,"成功",Map.of(
@@ -36,7 +37,7 @@ public class AuthController {
         )));
     }
     @PostMapping("auth/login")
-    public ResponseEntity<?> login(@RequestBody User user){
+    public ResponseEntity<?> login(@Valid @RequestBody User user){
         try{
             User usr = userService.login(user.getUsername(),user.getPassword());
             return ResponseEntity.status(HttpStatus.OK).body(Result.ok(200,"成功",Map.of(
