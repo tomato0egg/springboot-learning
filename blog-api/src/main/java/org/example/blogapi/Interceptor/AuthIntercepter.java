@@ -24,6 +24,11 @@ public class AuthIntercepter implements HandlerInterceptor {
         if(request.getMethod().equals("OPTIONS")){
             return  true;
         }
+        if(request.getMethod().equals("GET")){
+            if(request.getRequestURI().startsWith("/posts")){
+                    return true;
+            }
+        }
         String auth = request.getHeader("Authorization");
         if(auth!=null&&auth.startsWith("Bearer ")){
             String username = null;
