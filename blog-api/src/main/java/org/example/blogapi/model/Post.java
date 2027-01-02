@@ -13,6 +13,7 @@ public class Post {
     private Integer views;
     private Integer likes;
     private String category;
+    @NotBlank(message = "正文不能为空") private String content;
 
     public Post() {
     }
@@ -74,6 +75,14 @@ public class Post {
         this.category = category;
     }
 
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
     @Override
     public String toString() {
         return "Post{" +
@@ -83,6 +92,7 @@ public class Post {
                 ", views=" + views +
                 ", likes=" + likes +
                 ", category='" + category + '\'' +
+                ", content='" + content + '\'' +
                 '}';
     }
 }
