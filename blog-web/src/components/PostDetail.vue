@@ -12,7 +12,7 @@ async function loadPost(){
         post.value = await getPostById(route.params.id)
     }catch(e){
         errorMsg.value = '文章不存在或加载失败'
-        console.error(errorMsg)
+        console.error(e)
     }finally{
         loading.value = false
     }
